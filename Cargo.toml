@@ -1,0 +1,35 @@
+cargo-features = ["profile-rustflags"]
+
+[package]
+name = "kanon"
+version = "0.1.0"
+edition = "2024"
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+incremental = false
+rustflags = ["-C", "target-cpu=native"]
+
+
+[dependencies]
+ariadne = "0.6.0"
+bimap = "0.6.3"
+derive_more = { version = "2.0.1", features = ["display"] }
+dioxus-devtools = "0.7.2"
+either = "1.15.0"
+enum-assoc = "1.2.4"
+fern = { version = "0.7.1", features = ["chrono", "colored"] }
+generational-arena = "0.2.9"
+humantime = "2.3.0"
+iter_tools = { version = "0.43.0", features = ["full"] }
+log = "0.4.28"
+logos = "0.15.1"
+ordered-float = { version = "5.1.0", features = ["speedy"] }
+reedline = { version = "0.43.0", features = ["system_clipboard"] }
+subsecond = "0.7.2"
+tap = "1.0.1"
+thiserror = "2.0.17"
+uuid = { version = "1.18.1", features = ["v4"] }
+yansi = "1.0.1"
